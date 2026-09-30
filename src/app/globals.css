@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #07090d;
+  --color-panel: #0e1218;
+  --color-panel-2: #141922;
+  --color-panel-3: #1a202b;
+  --color-line: #1d2430;
+  --color-line-2: #2a3342;
+  --color-fg: #e6e9ef;
+  --color-muted: #8d97a8;
+  --color-dim: #5b6577;
+  --color-accent: #4f8cff;
+  --color-accent-2: #2f6fe8;
+  --color-in: #2ecc8f;
+  --color-out: #ff5c6c;
+  --color-warn: #f5b300;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-accent) 40%, transparent);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-2) transparent;
+}
+
+@layer components {
+  .panel {
+    @apply rounded-xl border border-line bg-panel;
+  }
+  .panel-header {
+    @apply flex items-center justify-between gap-3 border-b border-line px-4 py-3;
+  }
+  .panel-title {
+    @apply text-[13px] font-semibold tracking-wide text-fg uppercase;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg border border-line-2 bg-panel-2 px-3 py-1.5 text-sm text-fg transition-colors hover:border-dim hover:bg-panel-3 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply border-accent-2 bg-accent-2 text-white hover:border-accent hover:bg-accent;
+  }
+  .btn-ghost {
+    @apply border-transparent bg-transparent text-muted hover:border-transparent hover:bg-panel-2 hover:text-fg;
+  }
+  .input {
+    @apply w-full rounded-lg border border-line-2 bg-panel-2 px-3 py-1.5 text-sm text-fg placeholder:text-dim focus:border-accent focus:outline-none;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-md border border-line-2 bg-panel-2 px-2 py-0.5 text-xs text-muted;
+  }
+  .chip-active {
+    @apply border-accent/60 bg-accent/15 text-fg;
+  }
+  .table {
+    @apply w-full border-collapse text-sm;
+  }
+  .table th {
+    @apply sticky top-0 z-10 border-b border-line bg-panel px-3 py-2 text-left text-[11px] font-medium tracking-wider text-dim uppercase;
+  }
+  .table td {
+    @apply border-b border-line/70 px-3 py-2 align-middle;
+  }
+  .table tbody tr:hover td {
+    @apply bg-panel-2/60;
+  }
+}
+
+/* Markdown from the AI analyst */
+.md {
+  font-size: 14px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.md > * + * {
+  margin-top: 0.75em;
+}
+.md h1,
+.md h2,
+.md h3 {
+  font-weight: 600;
+  line-height: 1.3;
+  margin-top: 1.2em;
+}
+.md h1 {
+  font-size: 1.2em;
+}
+.md h2 {
+  font-size: 1.1em;
+}
+.md h3 {
+  font-size: 1em;
+}
+.md ul,
+.md ol {
+  padding-left: 1.3em;
+}
+.md ul {
+  list-style: disc;
+}
+.md ol {
+  list-style: decimal;
+}
+.md li + li {
+  margin-top: 0.25em;
+}
+.md a {
+  color: var(--color-accent);
+}
+.md a:hover {
+  text-decoration: underline;
+}
+.md strong {
+  font-weight: 600;
+  color: var(--color-fg);
+}
+.md code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--color-panel-3);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}
+.md pre {
+  background: var(--color-panel-2);
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  padding: 0.75em;
+  overflow-x: auto;
+}
+.md pre code {
+  background: none;
+  padding: 0;
+}
+.md blockquote {
+  border-left: 3px solid var(--color-line-2);
+  padding-left: 0.8em;
+  color: var(--color-muted);
+}
+.md-table {
+  overflow-x: auto;
+}
+.md table {
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 100%;
+}
+.md th,
+.md td {
+  border-bottom: 1px solid var(--color-line);
+  padding: 0.4em 0.7em;
+  text-align: left;
+  white-space: nowrap;
+}
+.md th {
+  color: var(--color-dim);
+  font-weight: 500;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+@keyframes flash-in {
+  from {
+    background: color-mix(in srgb, var(--color-accent) 18%, transparent);
+  }
+  to {
+    background: transparent;
+  }
+}
+
+.flash-in td {
+  animation: flash-in 2.5s ease-out;
+}

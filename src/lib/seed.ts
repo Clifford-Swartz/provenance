@@ -1,0 +1,310 @@
+import type { EntityType } from "./types";
+
+export interface SeedEntity {
+  slug: string;
+  name: string;
+  type: EntityType;
+  website?: string;
+  twitter?: string;
+  description?: string;
+  /** Lower-case names the Blockscout label service uses for this entity. */
+  aliases?: string[];
+  /** [address, label]. Labels apply on every chain. */
+  addresses: [string, string][];
+}
+
+// Every address below was cross-checked against Blockscout's public labels
+// (metadata.services.blockscout.com) on 2026-09-30.
+export const SEED_ENTITIES: SeedEntity[] = [
+  {
+    slug: "binance",
+    name: "Binance",
+    type: "exchange",
+    website: "https://www.binance.com",
+    twitter: "binance",
+    description: "The largest centralized exchange by trading volume.",
+    aliases: ["binance dep", "binance deposit"],
+    addresses: [
+      ["0x3f5CE5FBFe3E9af3971dD833D26bA9b5C936f0bE", "Binance 1"],
+      ["0xD551234Ae421e3BCBA99A0Da6d736074f22192FF", "Binance 2"],
+      ["0x564286362092D8e7936f0549571a803B203aAceD", "Binance 3"],
+      ["0x0681d8Db095565FE8A346fA0277bFfdE9C0eDBBF", "Binance 4"],
+      ["0xfE9e8709d3215310075d67E3ed32A380CCf451C8", "Binance 5"],
+      ["0x4E9ce36E442e55EcD9025B9a6E0D88485d628A67", "Binance 6"],
+      ["0xBE0eB53F46cd790Cd13851d5EFf43D12404d33E8", "Binance 7 (Cold Wallet)"],
+      ["0xF977814e90dA44bFA03b6295A0616a897441aceC", "Binance 8"],
+      ["0x28C6c06298d514Db089934071355E5743bf21d60", "Binance 14"],
+      ["0x21a31Ee1afC51d94C2eFcCAa2092aD1028285549", "Binance 15"],
+      ["0xDFd5293D8e347dFe59E90eFd55b2956a1343963d", "Binance 16"],
+      ["0x56Eddb7aa87536c09CCc2793473599fD21A8b17F", "Binance 17"],
+      ["0x9696f59E4d72E237BE84fFD425DCaD154Bf96976", "Binance 18"],
+      ["0x5a52E96BAcdaBb82fd05763E25335261B270Efcb", "Binance 28"],
+    ],
+  },
+  {
+    slug: "coinbase",
+    name: "Coinbase",
+    type: "exchange",
+    website: "https://www.coinbase.com",
+    twitter: "coinbase",
+    description: "US-listed centralized exchange and custodian.",
+    aliases: ["coinbase exchange", "coinbase prime", "coinbase custody"],
+    addresses: [
+      ["0x71660c4005BA85c37ccec55d0C4493E66Fe775d3", "Coinbase 1"],
+      ["0x503828976D22510aad0201ac7EC88293211D23Da", "Coinbase 12"],
+      ["0xddfAbCdc4D8FfC6d5beaf154f18B778f892A0740", "Coinbase 3"],
+      ["0x3cD751E6b0078Be393132286c442345e5DC49699", "Coinbase 4"],
+      ["0xb5d85CBf7cB3EE0D56b3bB207D5Fc4B82f43F511", "Coinbase 44"],
+      ["0xeB2629a2734e272Bcc07BDA959863f316F4bD4Cf", "Coinbase 6"],
+      ["0xA9D1e08C7793af67e9d92fe308d5697FB81d3E43", "Coinbase 10"],
+    ],
+  },
+  {
+    slug: "kraken",
+    name: "Kraken",
+    type: "exchange",
+    website: "https://www.kraken.com",
+    twitter: "krakenfx",
+    addresses: [
+      ["0x2910543Af39abA0Cd09dBb2D50200b3E800A63D2", "Kraken 1"],
+      ["0x0A869d79a7052C7f1b55a8EbAbbEa3420F0D1E13", "Kraken 2"],
+      ["0xE853c56864A2ebe4576a807D26Fdc4A0adA51919", "Kraken 3"],
+      ["0x267be1C1D684F78cb4F6a176C4911b741E4Ffdc0", "Kraken 4"],
+      ["0xDA9dfA130Df4dE4673b89022EE50ff26f6EA73Cf", "Kraken 13"],
+    ],
+  },
+  {
+    slug: "okx",
+    name: "OKX",
+    type: "exchange",
+    website: "https://www.okx.com",
+    twitter: "okx",
+    addresses: [
+      ["0x6cC5F688a315f3dC28A7781717a9A798a59fDA7b", "OKX 1"],
+      ["0x236F9F97e0E62388479bf9E5BA4889e46B0273C3", "OKX 2"],
+    ],
+  },
+  {
+    slug: "bybit",
+    name: "Bybit",
+    type: "exchange",
+    website: "https://www.bybit.com",
+    twitter: "Bybit_Official",
+    addresses: [["0xf89d7b9c864f589bbF53a82105107622B35EaA40", "Bybit 5 (Hot Wallet)"]],
+  },
+  {
+    slug: "bitfinex",
+    name: "Bitfinex",
+    type: "exchange",
+    website: "https://www.bitfinex.com",
+    twitter: "bitfinex",
+    addresses: [
+      ["0x1151314c646Ce4E0eFD76d1aF4760aE66a9Fe30F", "Bitfinex 1"],
+      ["0x742d35Cc6634C0532925a3b844Bc454e4438f44e", "Hot Wallet"],
+      ["0x876EabF441B2EE5B5b0554Fd502a8E0600950cFa", "Hot Wallet"],
+    ],
+  },
+  {
+    slug: "gemini",
+    name: "Gemini",
+    type: "exchange",
+    website: "https://www.gemini.com",
+    twitter: "Gemini",
+    addresses: [
+      ["0xd24400ae8BfEBb18cA49Be86258a3C749cf46853", "Gemini 1"],
+      ["0x6Fc82a5fe25A5cDb58bc74600A40A69C065263f8", "Gemini 2"],
+      ["0x61EDCDf5bb737ADffE5043706e7C5bb1f1a56eEA", "Gemini 3 (Cold Wallet)"],
+    ],
+  },
+  {
+    slug: "crypto-com",
+    name: "Crypto.com",
+    type: "exchange",
+    website: "https://crypto.com",
+    twitter: "cryptocom",
+    aliases: ["crypto.com exchange"],
+    addresses: [
+      ["0x6262998Ced04146fA42253a5C0AF90CA02dfd2A3", "Crypto.com 1"],
+      ["0x46340b20830761efd32832A74d7169B29FEB9758", "Crypto.com 2"],
+    ],
+  },
+  {
+    slug: "kucoin",
+    name: "KuCoin",
+    type: "exchange",
+    website: "https://www.kucoin.com",
+    twitter: "kucoincom",
+    addresses: [
+      ["0x2B5634C42055806a59e9107ED44D43c426E58258", "KuCoin 1"],
+      ["0xD6216fC19DB775Df9774a6E33526131dA7D19a2c", "KuCoin 6"],
+    ],
+  },
+  {
+    slug: "htx",
+    name: "HTX",
+    type: "exchange",
+    website: "https://www.htx.com",
+    twitter: "HTX_Global",
+    aliases: ["huobi"],
+    addresses: [["0xab5C66752a9e8167967685F1450532fB96d5d24f", "HTX 1"]],
+  },
+  {
+    slug: "robinhood",
+    name: "Robinhood",
+    type: "exchange",
+    website: "https://robinhood.com",
+    twitter: "RobinhoodApp",
+    addresses: [["0x40B38765696e3d5d8d9d834D8AaD4bB6e418E489", "Robinhood 1"]],
+  },
+  {
+    slug: "vitalik-buterin",
+    name: "Vitalik Buterin",
+    type: "individual",
+    website: "https://vitalik.eth.limo",
+    twitter: "VitalikButerin",
+    description: "Co-founder of Ethereum.",
+    addresses: [
+      ["0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045", "vitalik.eth"],
+      ["0xAb5801a7D398351b8bE11C439e05C5B3259aeC9B", "Old wallet"],
+    ],
+  },
+  {
+    slug: "justin-sun",
+    name: "Justin Sun",
+    type: "individual",
+    twitter: "justinsuntron",
+    description: "Founder of TRON.",
+    addresses: [["0x3DdfA8eC3052539b6C9549F12cEA2C295cfF5296", "Main wallet"]],
+  },
+  {
+    slug: "ethereum-foundation",
+    name: "Ethereum Foundation",
+    type: "fund",
+    website: "https://ethereum.foundation",
+    twitter: "ethereumfndn",
+    addresses: [["0xde0B295669a9FD93d5F28D9Ec85E40f4cb697BAe", "EthDev multisig"]],
+  },
+  {
+    slug: "jump-trading",
+    name: "Jump Trading",
+    type: "market-maker",
+    website: "https://www.jumptrading.com",
+    addresses: [["0xf584F8728B874a6a5c7A8d4d387C9aae9172D621", "Jump Trading"]],
+  },
+  {
+    slug: "wintermute",
+    name: "Wintermute",
+    type: "market-maker",
+    website: "https://www.wintermute.com",
+    twitter: "wintermute_t",
+    addresses: [["0x0000006daea1723962647b7e189d311d757Fb793", "Wintermute 1"]],
+  },
+  {
+    slug: "tether",
+    name: "Tether",
+    type: "stablecoin",
+    website: "https://tether.to",
+    twitter: "Tether_to",
+    addresses: [
+      ["0x5754284f345afc66a98fbB0a0Afe71e0F007B949", "Treasury"],
+      ["0xdAC17F958D2ee523a2206206994597C13D831ec7", "USDT Token"],
+    ],
+  },
+  {
+    slug: "circle",
+    name: "Circle",
+    type: "stablecoin",
+    website: "https://www.circle.com",
+    twitter: "circle",
+    aliases: ["centre"],
+    addresses: [
+      ["0x55FE002aefF02F77364de339a1292923A15844B8", "Hot Wallet"],
+      ["0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48", "USDC Token"],
+    ],
+  },
+  {
+    slug: "uniswap",
+    name: "Uniswap",
+    type: "defi",
+    website: "https://app.uniswap.org",
+    twitter: "Uniswap",
+    aliases: ["uniswap v2", "uniswap v3", "uniswap v4", "uniswap protocol"],
+    addresses: [
+      ["0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D", "V2 Router"],
+      ["0xE592427A0AEce92De3Edee1F18E0157C05861564", "V3 Swap Router"],
+      ["0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45", "Swap Router 02"],
+      ["0x3fC91A3afd70395Cd496C647d5a6CC9D4B2b7FAD", "Universal Router"],
+      ["0x000000000022D473030F116dDEE9F6B43aC78BA3", "Permit2"],
+    ],
+  },
+  {
+    slug: "lido",
+    name: "Lido",
+    type: "defi",
+    website: "https://lido.fi",
+    twitter: "LidoFinance",
+    addresses: [
+      ["0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84", "stETH"],
+      ["0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0", "wstETH"],
+    ],
+  },
+  {
+    slug: "ethereum-staking",
+    name: "Ethereum Staking",
+    type: "defi",
+    addresses: [["0x00000000219ab540356cBB839Cbe05303d7705Fa", "Beacon Deposit Contract"]],
+  },
+  {
+    slug: "arbitrum",
+    name: "Arbitrum",
+    type: "bridge",
+    website: "https://arbitrum.io",
+    addresses: [["0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a", "Bridge"]],
+  },
+  {
+    slug: "optimism",
+    name: "Optimism",
+    type: "bridge",
+    website: "https://optimism.io",
+    addresses: [["0x99C9fc46f92E8a1c0deC1b1747d010903E884bE1", "Gateway"]],
+  },
+  {
+    slug: "base",
+    name: "Base",
+    type: "bridge",
+    website: "https://base.org",
+    addresses: [["0x49048044D57e1C92A77f79988d21Fa8fAF74E97e", "Base Portal"]],
+  },
+  {
+    slug: "tornado-cash",
+    name: "Tornado Cash",
+    type: "mixer",
+    website: "https://tornado.ws",
+    description: "Non-custodial mixer. Sanctioned by OFAC in 2022; later delisted.",
+    aliases: ["tornado.cash"],
+    addresses: [
+      ["0x12D66f87A04A9E220743712cE6d9bB1B5616B8Fc", "0.1 ETH Pool"],
+      ["0x47CE0C6eD5B0Ce3d3A51fdb1C52DC66a7c3c2936", "1 ETH Pool"],
+      ["0x910Cbd523D972eb0a6f4cAe4618aD62622b39DbF", "10 ETH Pool"],
+      ["0xA160cdAB225685dA1d56aa342Ad8841c3b53f291", "100 ETH Pool"],
+    ],
+  },
+  {
+    slug: "lazarus-group",
+    name: "Lazarus Group",
+    type: "hacker",
+    description: "North Korean state-linked hacking group behind the Ronin and Bybit exploits.",
+    addresses: [
+      ["0x098B716B8Aaf21512996dC57EB0615e2383E2f96", "Ronin Bridge Exploiter"],
+      ["0x47666Fab8bd0Ac7003bce3f5C3585383F09486E2", "Bybit Exploiter 1"],
+    ],
+  },
+  {
+    slug: "null-address",
+    name: "Null Address",
+    type: "other",
+    description: "Burn / mint address. Nobody controls it.",
+    aliases: ["null"],
+    addresses: [["0x0000000000000000000000000000000000000000", "Mint & Burn"]],
+  },
+];
